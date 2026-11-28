@@ -65,6 +65,7 @@
               {{ nifi_container_network }}
           register: nifi_network_deletion_result
           changed_when: nifi_container_network in nifi_network_deletion_result.stdout
+          failed_when: nifi_network_deletion_result.rc != 0 and 'not found' not in nifi_network_deletion_result.stderr
 
 - name: Check existence of Apache NiFi local data path
   ansible.builtin.stat:
