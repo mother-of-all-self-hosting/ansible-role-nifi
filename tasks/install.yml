@@ -259,7 +259,7 @@
         or nifi_config_files_adjusted_result.changed | default(false)
         or nifi_support_files_result.changed | default(false)
         or nifi_scripts_result.changed | default(false)
-        or nifi_systemd_service_result.changed | default(false)
         or nifi_container_image_pull_result_ansible_module.changed | default(false)
         or nifi_container_image_pull_result_command.changed | default(false)
+        or nifi_systemd_service_result.changed | default(false)
       }}
