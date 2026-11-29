@@ -55,7 +55,7 @@
           community.docker.docker_network:
             name: "{{ nifi_container_network }}"
             state: absent
-          register: nifi_network_deletion_result
+          register: nifi_network_deletion_result_ansible_module
 
         - name: Ensure Apache NiFi container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -63,9 +63,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ nifi_container_network }}
-          register: nifi_network_deletion_result
-          changed_when: nifi_container_network in nifi_network_deletion_result.stdout
-          failed_when: nifi_network_deletion_result.rc != 0 and 'not found' not in nifi_network_deletion_result.stderr
+          register: nifi_network_deletion_result_command
+          changed_when: nifi_container_network in nifi_network_deletion_result_command.stdout
+          failed_when: nifi_network_deletion_result_command.rc != 0 and 'not found' not in nifi_network_deletion_result_command.stderr
 
 - name: Check existence of Apache NiFi local data path
   ansible.builtin.stat:
