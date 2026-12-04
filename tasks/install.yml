@@ -249,6 +249,9 @@
     mode: "0644"
   register: nifi_systemd_service_result
 
+- name: Determine whether Apache NiFi container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Apache NiFi needs a restart
   ansible.builtin.set_fact:
     nifi_restart_necessary: >-
@@ -264,4 +267,5 @@
         or nifi_network_creation_result_ansible_module.changed | default(false)
         or nifi_network_creation_result_command.changed | default(false)
         or nifi_systemd_service_result.changed | default(false)
+        or nifi_container_stale | bool
       }}
