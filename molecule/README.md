@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -59,6 +59,10 @@ The verification does not stop at "the systemd service is active" — the unit i
 - asserts that `nifi_container_additional_volumes` really reaches `docker create` as a `--mount`, and that no Traefik labels are emitted while Traefik is disabled
 
 The scenario deliberately runs Apache NiFi on port 9443 rather than the 8443 its own image defaults to. The container only publishes the port the role was told about, so a NiFi that ignored the role's `nifi.properties` would be listening where nothing is mapped and the web interface check would time out.
+
+### `default-stale-container`
+
+Tests that Apache NiFi is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 

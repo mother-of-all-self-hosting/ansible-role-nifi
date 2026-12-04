@@ -406,6 +406,9 @@ nifi_zookeeper_properties_replacements: []
 #     value: -Xmx512m
 nifi_bootstrap_conf_replacements: []
 
+# Specify the timezone
+nifi_environment_variables_tz: UTC
+
 # nifi_environment_variables_additional_variables contains a multiline string with additional environment variables to pass to the container.
 #
 # **It is recommended that you do NOT add any NiFi environment variables,
