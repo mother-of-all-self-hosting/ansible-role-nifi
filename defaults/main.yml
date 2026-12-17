@@ -22,6 +22,8 @@ nifi_certs_path: "{{ nifi_base_path }}/certs"
 # renovate: datasource=docker depName=apache/nifi versioning=semver
 nifi_version: 2.13.0
 
+nifi_architecture: amd64
+
 nifi_uid: ""
 nifi_gid: ""
 
