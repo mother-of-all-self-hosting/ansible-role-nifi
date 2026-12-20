@@ -13,8 +13,8 @@ SPDX-FileCopyrightText: 2023 Felix Stupp
 SPDX-FileCopyrightText: 2023 Julian-Samuel Gebühr
 SPDX-FileCopyrightText: 2023 Pierre 'McFly' Marty
 SPDX-FileCopyrightText: 2024 Thomas Miceli
-SPDX-FileCopyrightText: 2024 - 2025 Suguru Hirahara
-SPDX-FileCopyrightText: 2025 spatterlight
+SPDX-FileCopyrightText: 2024 - 2026 Suguru Hirahara
+SPDX-FileCopyrightText: 2025, 2026 spatterlight
 
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
@@ -126,6 +126,25 @@ To get started, open the URL with a web browser to log in to the instance.
 To log in to the instance, use the `nifi_login_username` and `nifi_login_password` that you configured. This role always configures them — the playbook refuses to run without a `nifi_login_password` — so Apache NiFi's fallback of generating a random username and password on first start and printing them to the log (`Generated Username [...]` / `Generated Password [...]`) does not happen here.
 
 Note that `nifi_login_password` is bcrypt-hashed with a fixed salt (`nifi_login_salt`), so that re-running the playbook does not produce a different hash every time and needlessly report the task as changed. The consequence is that the same password produces the same hash on every installation of this role, so choose a password with enough entropy to stand on its own (`pwgen -s 32 1`, or some other way).
+
+### Versioning flows in Git
+
+For new installations, use a Git-based Flow Registry Client built into NiFi 2.x. These clients store versioned flows directly in a repository hosted on a supported Git service, so there is no separate Registry service to deploy.
+
+1. In NiFi, open **Controller Settings** → **Registry Clients** and add a client for your Git provider, such as [GitHubFlowRegistryClient](https://nifi.apache.org/components/org.apache.nifi.github.GitHubFlowRegistryClient/) or [GitLabFlowRegistryClient](https://nifi.apache.org/components/org.apache.nifi.gitlab.GitLabFlowRegistryClient/).
+2. Edit the client's properties and configure the repository and credentials. Follow the selected client's documentation for repository access and authentication. The credentials need permission to write to the target repository to publish versions.
+3. Right-click a process group and choose **Version** → **Start version control**. Select the Git-based client and destination, then save the first version. Confirm that the flow appears in the repository.
+
+Apache has [deprecated the standalone NiFi Registry](https://nifi.apache.org/projects/registry/#deprecation-notice) and plans to remove it in NiFi 3.0. If you already use it, [migrate your versioned process groups](#migrating-to-a-git-based-flow-registry-client) while you are still on NiFi 2.x.
+
+### Migrating to a Git-based Flow Registry Client
+
+If you use the standalone Apache NiFi Registry (e.g. installed with the [Apache NiFi Registry role](https://github.com/mother-of-all-self-hosting/ansible-role-nifi-registry)), you can move your versioned process groups to a Git-based client as below:
+
+1. Inventory the flows and versions in use across your NiFi instances, including nested versioned groups. Back up the Registry's data and save any local changes you want to keep. In the Registry UI, use **Actions** → **Export version** to [export each historical version you need](https://nifi.apache.org/docs/nifi-registry-docs/html/user-guide.html#export-a-flow-version). Keep the exports with their bucket, flow and version information. Publishing a process group through the Git-based client starts a fresh version history.
+2. [Add the Git-based client](#versioning-flows-in-git) alongside the existing client. Use a test process group to verify that NiFi can publish to and read from the target repository.
+3. For each process group to migrate in place, right-click it and choose **Version** → **Stop version control**, then **Disconnect**. On the same group, choose **Version** → **Start version control**, select the Git-based client and destination, and save the current flow as its first Git-backed version. For nested flows, publish the child groups before the parent so the parent uses their Git-backed versions. See the [NiFi User Guide on starting version control](https://nifi.apache.org/nifi-docs/user-guide.html#start-version-control).
+4. Verify that NiFi can read the published flow through the Git-based client and that migrated groups reference it, including any nested versioned groups. Keep the old Registry available until all NiFi instances that use it have migrated and the historical exports are backed up.
 
 ## Troubleshooting
 
