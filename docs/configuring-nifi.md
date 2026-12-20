@@ -25,7 +25,7 @@ This is an [Ansible](https://www.ansible.com/) role which installs [Apache NiFi]
 
 Apache NiFi is a easy to use, powerful, and reliable system to process and distribute data.
 
-See the project's [documentation](https://nifi.apache.org/docs/nifi-docs/) to learn what Apache NiFi does and why it might be useful to you.
+See the project's [documentation](https://nifi.apache.org/components/) to learn what Apache NiFi does and why it might be useful to you.
 
 ## Prerequisites
 
@@ -148,7 +148,7 @@ If you use the standalone Apache NiFi Registry (e.g. installed with the [Apache 
 
 ## Troubleshooting
 
-User guide is available on [this page](https://nifi.apache.org/docs/nifi-docs/html/user-guide.html).
+User guide is available on [this page](https://nifi.apache.org/nifi-docs/user-guide.html).
 
 ### Check the service's logs
 
