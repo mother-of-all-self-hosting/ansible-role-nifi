@@ -59,6 +59,15 @@
       loop:
         - "{{ nifi_base_path }}/env"
         - "{{ nifi_base_path }}/labels"
+        - "{{ nifi_data_path }}/conf/authorizers.xml"
+        - "{{ nifi_data_path }}/conf/bootstrap.conf"
+        - "{{ nifi_data_path }}/conf/logback.xml"
+        - "{{ nifi_data_path }}/conf/login-identity-providers.xml"
+        - "{{ nifi_data_path }}/conf/nifi.properties"
+        - "{{ nifi_data_path }}/conf/state-management.xml"
+        - "{{ nifi_data_path }}/conf/zookeeper.properties"
+        - "{{ nifi_scripts_path }}/common.sh"
+        - "{{ nifi_scripts_path }}/start.sh"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ nifi_identifier }}.service"
 
 - name: Determine whether Apache NiFi container is stale
